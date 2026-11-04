@@ -1,0 +1,30 @@
+extern int ddisable;
+#include "stdint.h"
+
+void pic_eoi(uint8_t irq)
+{if(irq >= 8 && irq <=15){Isolated_IO(0xA0,0x20,1);}
+if(irq <=15){Isolated_IO(0x20,0x20,1);}}
+
+int pic(void){
+
+if(ddisable == 1){return 0;}
+
+Isolated_IO(0x20,0x11,1);
+Isolated_IO(0xA0,0x11,1);
+
+Isolated_IO(0x21,0x20,1);
+Isolated_IO(0xA1,0x28,1);
+
+Isolated_IO(0x21,0x04,1);
+Isolated_IO(0xA1,0x02,1);
+
+Isolated_IO(0x21,0x01,1);
+Isolated_IO(0xA1,0x01,1);
+
+Isolated_IO(0x21,0xFF,1);
+Isolated_IO(0xA1,0xFF,1);
+
+
+
+
+}
